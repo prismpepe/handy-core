@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "handy-core"
+version = "0.1.0"
+description = "Handy シリーズの共通部品（発表・印刷・無害化・数式・コードの色分け・アプリの土台）"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["pywebview", "markdown-it-py", "mdit-py-plugins", "pygments"]
+
+[tool.setuptools]
+packages = ["handy_core"]
+
+[tool.setuptools.package-data]
+handy_core = ["web/*"]
