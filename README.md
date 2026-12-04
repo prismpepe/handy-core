@@ -2,8 +2,20 @@
 
 Handy シリーズ（Handy Markdown Editor / Viewer など）の**共通部品**です。
 
-エディタとビューアで、1 文字も違わずに複製されていた部分を、1 か所にまとめました
-（洗い出しの結果は、`F:\@develop_by_AI\Claude\共通部品の洗い出し_エディタとビューア.md`）。
+エディタとビューアで、1 文字も違わずに複製されていた部分を、1 か所にまとめました。
+
+使うアプリ: [Handy Diagram](https://github.com/prismpepe/handy-diagram)（ダイアログ・クリップボード・設定の保存）。
+
+## 入れる
+
+アプリのフォルダーの隣に置き、編集可能な形で入れます（アプリのソースからビルドするとき）。
+
+```
+git clone https://github.com/prismpepe/handy-core.git
+pip install -e handy-core
+```
+
+Python 3.10 以上、Windows 向けです。
 
 ## 中身（第 1 段階）
 
