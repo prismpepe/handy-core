@@ -66,3 +66,10 @@ def test_共通の画面部品が_パッケージの中から見つかる():
     import os
     for name in ("deck.js", "deck.css", "deck_ui.js", "print.js"):
         assert os.path.isfile(asset_path(name)), name
+
+
+def test_保存先の種類に_mmd_と_svg_がある():
+    from handy_core import dialogs
+    for k in ("md", "pdf", "html", "json", "mmd", "svg"):
+        label, pattern, ext, title = dialogs.SAVE_KINDS[k]
+        assert pattern == "*." + ext

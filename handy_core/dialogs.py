@@ -108,6 +108,8 @@ SAVE_KINDS = {
     "pdf": ("PDF (*.pdf)", "*.pdf", "pdf", "PDF として保存"),
     "html": ("HTML (*.html)", "*.html", "html", "HTML として書き出す"),
     "json": ("JSON (*.json)", "*.json", "json", "JSON ファイルとして保存"),
+    "mmd": ("Mermaid (*.mmd)", "*.mmd", "mmd", "Mermaid のコードを保存"),
+    "svg": ("SVG (*.svg)", "*.svg", "svg", "SVG として保存"),
 }
 
 
