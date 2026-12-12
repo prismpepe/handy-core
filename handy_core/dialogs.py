@@ -111,6 +111,7 @@ SAVE_KINDS = {
     "mmd": ("Mermaid (*.mmd)", "*.mmd", "mmd", "Mermaid のコードを保存"),
     "svg": ("SVG (*.svg)", "*.svg", "svg", "SVG として保存"),
     "png": ("PNG 画像 (*.png)", "*.png", "png", "PNG 画像として保存"),
+    "tex": ("TeX (*.tex)", "*.tex", "tex", "TeX として保存"),
 }
 
 

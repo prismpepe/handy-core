@@ -70,6 +70,6 @@ def test_共通の画面部品が_パッケージの中から見つかる():
 
 def test_保存先の種類に_mmd_と_svg_がある():
     from handy_core import dialogs
-    for k in ("md", "pdf", "html", "json", "mmd", "svg"):
+    for k in ("md", "pdf", "html", "json", "mmd", "svg", "tex"):
         label, pattern, ext, title = dialogs.SAVE_KINDS[k]
         assert pattern == "*." + ext
