@@ -93,6 +93,34 @@ def notify_shell():
     ctypes.windll.shell32.SHChangeNotify(0x08000000, 0, None, None)
 
 
+def parse_open_args(args):
+    """起動引数を読む: ファイルのパス（最初の、-- で始まらないもの）と、位置の指定。
+    `--line N`（1 始まりの行。`--line=N` も可）と `--find 語`（`--find=語` も可）。Handy Search などが、検索結果の位置を指定して開くのに使う。
+    戻り値: {"path": str|None, "line": int|None, "find": str|None}。読めない行の指定は無視する（None）。"""
+    out = {"path": None, "line": None, "find": None}
+    args = list(args or [])
+    i = 0
+    while i < len(args):
+        a = args[i]
+        key, eq, val = a.partition("=") if a.startswith("--") else (a, "", "")
+        if key in ("--line", "--find"):
+            if not eq:
+                i += 1
+                val = args[i] if i < len(args) else ""
+            if key == "--line":
+                try:
+                    n = int(val)
+                    out["line"] = n if n >= 1 else None
+                except ValueError:
+                    pass
+            else:
+                out["find"] = val or None
+        elif not a.startswith("--") and out["path"] is None:
+            out["path"] = clean_path_arg(a)
+        i += 1
+    return out
+
+
 def clean_path_arg(arg):
     """起動引数のパスを整える。
 
